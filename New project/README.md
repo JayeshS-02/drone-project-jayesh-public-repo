@@ -1,91 +1,42 @@
 # Drone Photo Show
 
-Turn a photo into an animated drone light show. The Python program starts with a swirling swarm, forms a sphere, and then arranges the lights into the photo.
+This project contains the original Python drone show and a website that plays
+its rendered video. The default photo is `public/drone-photo.jpg`.
 
-The repository includes `public/drone-photo.jpg` as a sample. The show uses 7,000 lights by default.
+## Run the Python show
 
-## Requirements
-
-- Python 3.10 or newer
-- Windows, macOS, or Linux
-- A screen that can open a graphical window for live playback
-
-## Run on Windows
-
-1. Install Python from [python.org](https://www.python.org/downloads/). During setup, select **Add Python to PATH**.
-2. Install Git, then open PowerShell in the folder where you want the project.
-3. Clone the repository and enter its folder:
-
-   ```powershell
-   git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-   cd YOUR-REPOSITORY
-   ```
-
-   Replace the URL and folder name with the ones shown on your GitHub repository page.
-
-4. Create and activate a virtual environment, then install the packages:
-
-   ```powershell
-   py -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   py -m pip install -r requirements.txt
-   ```
-
-5. Run the included sample photo:
-
-   ```powershell
-   py drone_show.py --photo public/drone-photo.jpg
-   ```
-
-   If the `py` command is unavailable, use `python` in its place.
-
-## Run on macOS or Linux
-
-Install Python 3.10 or newer and Git, then open Terminal and run:
+Install the required packages:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-cd YOUR-REPOSITORY
-python3 -m venv .venv
-source .venv/bin/activate
-python3 -m pip install -r requirements.txt
-python3 drone_show.py --photo public/drone-photo.jpg
+python -m pip install -r requirements.txt
 ```
 
-## Use a different photo
+Run the show:
 
-Put a JPG, PNG, or other supported image anywhere on the computer, then pass its path:
-
-```powershell
-py drone_show.py --photo "C:\Users\YourName\Pictures\my-photo.jpg"
+```bash
+python drone_show.py --photo public/drone-photo.jpg
 ```
 
-You can also add the photo to `public` and use its path, for example `--photo public/my-photo.jpg`.
+The original Python program uses 7,000 drones by default. Press **Space** to
+pause, **R** to restart, **F** to toggle fullscreen, **S** to save a screenshot,
+and **Esc** to exit.
 
-## Controls
+To render a video for the website:
 
-- **Space**: pause or resume
-- **R**: restart
-- **F**: toggle fullscreen
-- **S**: save a screenshot
-- **Esc**: exit
-
-## Useful options
-
-Change the light count:
-
-```powershell
-py drone_show.py --photo public/drone-photo.jpg --drones 7000
+```bash
+python drone_show.py --photo public/drone-photo.jpg --export public/drone-show-share.mp4
 ```
 
-Export a video instead of opening the live show:
+The home page plays `public/drone-show-share.mp4`. After replacing the photo or
+rerendering the video, commit the updated photo/video to GitHub for Vercel to
+publish it.
 
-```powershell
-py drone_show.py --photo public/drone-photo.jpg --export show.mp4
+## Run the website locally
+
+```bash
+npm install
+npm run dev
 ```
 
-The project includes `imageio-ffmpeg` for video export. See all options with:
-
-```powershell
-py drone_show.py --help
-```
+Open `http://localhost:3000`. The optional `/drone-show` page is a separate
+browser-based animation; the home page plays the video rendered by Python.
